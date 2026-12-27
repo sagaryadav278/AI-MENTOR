@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Study Mentor — your calm, focused space to learn, plan, and grow.">
+  <title>AI Study Mentor | Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="AI Mentor home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 3.5 18.8 13l9.7 3-9.7 2.8-2.8 9.7-2.9-9.7-9.6-2.8 9.6-3L16 3.5Z" fill="currentColor"/>
+            <circle cx="25.5" cy="7" r="2" fill="currentColor" opacity=".65"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>AI MENTOR</strong><small>YOUR STUDY SPACE</small></span>
+      </a>
+
+      <div class="nav-label">Workspace</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard" data-page="Dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="profile.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.5 3.1-5.3 7-5.3s6.3 1.8 7 5.3"/></svg><span>My profile</span>
+        </a>
+        <a class="nav-link" href="schedule.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/></svg><span>Schedule</span><span class="nav-count">3</span>
+        </a>
+        <a class="nav-link" href="#homework">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.8V8h4M9 12h6M9 16h6"/></svg><span>Homework</span><span class="nav-count" data-task-count>0</span>
+        </a>
+        <a class="nav-link" href="#messages" data-page="Messages">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg><span>Messages</span><span class="unread-dot"></span>
+        </a>
+        <a class="nav-link" href="grades.html" data-page="Grades">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V12M10 19.5V5M16 19.5V9M22 19.5V3.5"/></svg><span>Grades</span>
+        </a>
+        <a class="nav-link" href="digital-notes.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v17M12 8h4M12 12h4M12 16h3"/></svg><span>Digital Notes</span>
+        </a>
+      </nav>
+
+      <div class="nav-label nav-label-lower">Preferences</div>
+      <nav class="main-nav" aria-label="Preferences">
+        <a class="nav-link" href="settings.html" data-page="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2.9-1.5 2.6-1.4-.6a2 2 0 0 0-1.8.1l-.2.1a2 2 0 0 0-1 1.5l-.2 1.3h-3l-.2-1.4a2 2 0 0 0-1-1.4 2 2 0 0 0-1.9-.1l-1.2.6-1.5-2.6 1.1-.9a2 2 0 0 0 .7-1.7v-.2a2 2 0 0 0-.9-1.5l-1.1-.8 1.5-2.6 1.3.5a2 2 0 0 0 1.8-.1l.2-.1a2 2 0 0 0 1-1.5l.2-1.3h3l.2 1.4a2 2 0 0 0 1 1.4 2 2 0 0 0 1.9.1l1.2-.6 1.5 2.6-1.1.9a2 2 0 0 0-.7 1.7v.2a2 2 0 0 0 .8 1.4Z"/></svg><span>Settings</span>
+        </a>
+        <button class="nav-link login-link" type="button" aria-label="Log out" data-auth-logout>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7l5 5-5 5M19 12H9"/><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/></svg><span>Log out</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <section class="mentor-card" aria-label="AI mentor assistance">
+        <span class="mentor-orb" aria-hidden="true"><span></span></span>
+        <p class="mentor-kicker">YOUR AI MENTOR</p>
+        <h2>Need a little<br>study boost?</h2>
+        <p class="mentor-description">Ask anything. Your mentor is here to help you keep moving.</p>
+        <button class="gradient-button mentor-button" type="button" data-toast="Your AI mentor is ready to help.">Ask your mentor <span aria-hidden="true">↗</span></button>
+      </section>
+      <a class="student-profile" href="profile.html" aria-label="Open student profile">
+        <span class="avatar">JD</span>
+        <span class="student-copy"><strong>Jordan Davis</strong><small>Grade 10 student</small></span>
+        <span class="profile-menu" aria-hidden="true">···</span>
+      </a>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <button class="menu-toggle icon-button" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong id="current-page">Dashboard</strong></div>
+        <a class="gradient-button ai-mentor-top" href="ai-mentor.html" aria-label="Open AI Mentor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg>
+          <span>AI Mentor</span>
+        </a>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="dashboard-search" type="search" placeholder="Search anything..." autocomplete="off" aria-label="Search your dashboard">
+          <kbd>⌘ K</kbd>
+        </label>
+        <button class="icon-button notification-button" type="button" aria-label="Notifications" data-toast="You're all caught up!">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><span class="notification-dot"></span>
+        </button>
+        <span class="top-avatar" aria-hidden="true">JD</span>
+      </header>
+
+      <div class="dashboard-wrap">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="status-pulse"></span> <time id="today-date"></time></p>
+            <h1>Good morning, <span class="dashboard-student-name">student</span> <span class="wave" aria-hidden="true">✦</span></h1>
+            <p class="welcome-note">A new week is a fresh chance to get closer to your goals.</p>
+          </div>
+          <button class="gradient-button focus-button" type="button" data-log-study> <span aria-hidden="true">✧</span> Log study time</button>
+        </section>
+
+        <section class="stats-grid" aria-label="Your study overview">
+          <article class="glass-card stat-card" data-search="study hours weekly time">
+            <div class="stat-top"><span class="stat-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="trend positive">THIS WEEK</span></div>
+            <p class="stat-label">Study hours</p><p class="stat-value"><span class="study-hours-value">0</span> <span>hrs</span></p><p class="stat-foot study-hours-foot">Your logged study time</p>
+            <div class="sparkline" aria-hidden="true"><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i></div>
+          </article>
+          <a class="glass-card stat-card task-stat-card" href="tasks.html" aria-label="Open your class study activities" data-search="tasks completed homework">
+            <div class="stat-top"><span class="stat-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="trend positive">YOUR TASKS <span class="task-card-arrow" aria-hidden="true">↗</span></span></div>
+            <p class="stat-label">Tasks completed</p><p class="stat-value"><span class="completed-count">0</span> <span>/ <span class="task-total">0</span></span></p><p class="stat-foot task-progress-label">Add your first task</p>
+            <div class="progress-track"><span style="width:0%"></span></div>
+          </a>
+          
+<article class="glass-card stat-card exam-stat-card" data-search="average grade exam performance subjects marks">
+  <div class="stat-top">
+    <span class="stat-icon pink">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3.5 14.6 9l6 .8-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.8 2.6-5.5Z"/>
+      </svg>
+    </span>
+    <a class="inline-link grade-add" href="grades.html">
+      Add exam &amp; analyze ↗
+    </a>
+  </div>
+
+  <p class="stat-label">Average percentage</p>
+  <p class="stat-value">
+    <span class="average-grade">—</span>
+    <span class="grade-percent" hidden>%</span>
+  </p>
+  <p class="stat-foot grade-foot">Add your first completed exam</p>
+  <div class="grade-track">
+    <span style="width:0%"></span>
+  </div>
+  <p class="stat-foot exam-count-label">0 completed exams</p>
+</article>
+
+            
+          <article class="glass-card stat-card streak-card" data-search="streak consistency days visits login">
+            <div class="stat-top"><span class="stat-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3.5c1 4-2 5-1.5 8 1-1.5 2.5-2 3.5-4 2.5 2 4 5 3.5 8.5a7 7 0 0 1-14 0c0-3 1.5-5.5 4-7.5-.2 2 0 3 1 4 0-3 1-6.5 3.5-9Z"/></svg></span><span class="streak-sparkle">✦</span></div>
+            <p class="stat-label">Day streak</p><p class="stat-value"><span class="streak-count">0</span> <span>days</span></p><p class="stat-foot streak-foot">0 total days visited</p>
+            <div class="streak-days" aria-label="Days you visited this week"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="glass-card schedule-card" data-search="upcoming schedule classes lessons">
+            <div class="section-head"><div><p class="section-kicker">YOUR DAY AT A GLANCE</p><h2>Upcoming schedule</h2></div><div class="schedule-head-actions"><button class="text-link record-add" type="button" data-add-schedule>+ Add class</button><a class="text-link" href="schedule.html">View schedule <span aria-hidden="true">→</span></a></div></div>
+            <div class="schedule-list"></div>
+            <p class="record-empty schedule-empty">Your schedule is empty. Add your classes here.</p>
+          </article>
+
+          <article class="glass-card tasks-card" id="homework" data-search="homework assignments study activities questions papers">
+            <div class="section-head"><div><p class="section-kicker">ACTIVITIES FOR YOUR CLASS</p><p class="task-class-label">Set your class in My profile</p><h2>Study activities <span class="task-count">0</span></h2></div><div class="task-head-actions"><a class="text-link" href="tasks.html">All activities <span aria-hidden="true">→</span></a></div></div>
+            <div class="task-list"></div>
+            <p class="record-empty task-empty">Add your class in My profile to see activities for your grade.</p>
+          </article>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="glass-card progress-card" data-search="weekly study progress goal">
+            <div class="section-head"><div><p class="section-kicker">LITTLE STEPS, BIG WINS</p><h2>Weekly progress</h2></div><button class="select-button" type="button" data-log-study>+ Log time</button></div>
+            <div class="chart-summary"><strong><span class="weekly-hours">0</span> <span>hrs</span></strong><span class="trend positive">THIS WEEK</span></div>
+            <div class="chart" role="img" aria-label="Study hours chart from Monday through Sunday">
+              <div class="chart-y"><span>6h</span><span>4h</span><span>2h</span><span>0h</span></div>
+              <div class="chart-bars"><div class="chart-column"><i style="--bar:48%"></i><span>Mon</span></div><div class="chart-column"><i style="--bar:72%"></i><span>Tue</span></div><div class="chart-column"><i style="--bar:56%"></i><span>Wed</span></div><div class="chart-column"><i style="--bar:88%"></i><span>Thu</span></div><div class="chart-column"><i style="--bar:66%"></i><span>Fri</span></div><div class="chart-column"><i class="today-bar" style="--bar:42%"></i><span>Sat</span></div><div class="chart-column"><i class="future-bar" style="--bar:24%"></i><span>Sun</span></div></div>
+            </div>
+          </article>
+          <article class="glass-card tip-card" data-search="mentor study tip focus advice">
+            <div class="tip-glow" aria-hidden="true"></div>
+            <div class="tip-heading"><span class="tip-icon">✧</span><p class="section-kicker">A NOTE FROM YOUR MENTOR</p></div>
+            <h2>Small steps add up.</h2>
+            <p>Try a 25-minute focus session for your algebra set. A little progress now can make tomorrow feel a whole lot lighter.</p>
+            <button class="tip-action" type="button" data-toast="Tip saved to your study notes.">Got it, thanks <span aria-hidden="true">→</span></button>
+            <span class="tip-decoration" aria-hidden="true">✳</span>
+          </article>
+        </section>
+        <p class="empty-search" id="empty-search" hidden>No matches found. Try a different search.</p>
+        <footer class="page-footer"><span>Made for your next big idea.</span><span>Stay curious <b>✦</b></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="dashboard-auth.js"></script>
+</body>
+</html>

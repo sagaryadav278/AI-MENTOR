@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your AI Study Mentor student profile.">
+  <title>My Profile | AI Study Mentor</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="profile.css">
+  <script type="module" src="profile.js"></script>
+</head>
+<body>
+  <div class="profile-shell">
+    <header class="profile-topbar">
+      <a class="brand" href="dashboard.html" aria-label="Return to AI Study Mentor dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 18.8 13l9.7 3-9.7 2.8-2.8 9.7-2.9-9.7-9.6-2.8 9.6-3L16 3.5Z" fill="currentColor"/><circle cx="25.5" cy="7" r="2" fill="currentColor" opacity=".65"/></svg>
+        </span>
+        <span class="brand-copy"><strong>AI MENTOR</strong><small>YOUR STUDY SPACE</small></span>
+      </a>
+      <a class="profile-back" href="dashboard.html"><span aria-hidden="true">←</span> Dashboard</a>
+    </header>
+
+    <main class="profile-main">
+      <header class="profile-heading">
+        <p class="profile-eyebrow">YOUR STUDY SPACE</p>
+        <h1>My profile</h1>
+        <p>Keep your student details up to date. Your profile is private to your account.</p>
+      </header>
+
+      <form class="profile-form" id="profile-form">
+        <section class="profile-card profile-identity" aria-labelledby="identity-title">
+          <div class="profile-photo" id="profile-photo-preview" aria-label="Profile photo">
+            <span id="profile-initials">ST</span>
+            <img id="profile-image" alt="Your profile photo" hidden>
+          </div>
+          <div class="identity-copy">
+            <h2 id="identity-title">Your photo</h2>
+            <p>Add a clear photo so your study space feels like yours.</p>
+            <label class="photo-upload" for="profile-photo-input">Choose photo</label>
+            <input id="profile-photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <small>JPG, PNG, or WebP · up to 5 MB</small>
+          </div>
+        </section>
+
+        <div class="profile-details-grid">
+          <section class="profile-card profile-details" aria-labelledby="personal-title">
+            <div class="profile-section-heading">
+              <span class="section-icon" aria-hidden="true">✦</span>
+              <div><h2 id="personal-title">Personal details</h2><p>Your name and account contact</p></div>
+            </div>
+            <label class="profile-field">
+              <span>Full name</span>
+              <input id="profile-name" name="displayName" type="text" maxlength="100" autocomplete="name" required>
+            </label>
+            <label class="profile-field">
+              <span>Email address</span>
+              <input id="profile-email" name="email" type="email" readonly>
+              <small>Your verified sign-in email</small>
+            </label>
+            <label class="profile-field">
+              <span>About me</span>
+              <textarea id="profile-bio" name="bio" rows="3" maxlength="500" placeholder="A little about your learning goals…"></textarea>
+            </label>
+          </section>
+
+          <section class="profile-card profile-details" aria-labelledby="school-title">
+            <div class="profile-section-heading">
+              <span class="section-icon cyan-icon" aria-hidden="true">⌂</span>
+              <div><h2 id="school-title">Student information</h2><p>Class details and student ID</p></div>
+            </div>
+            <label class="profile-field">
+              <span>Class / grade</span>
+              <input id="profile-class" name="className" type="text" maxlength="60" placeholder="e.g. Grade 10">
+            </label>
+            <label class="profile-field">
+              <span>School</span>
+              <input id="profile-school" name="schoolName" type="text" maxlength="120" autocomplete="organization" placeholder="Your school name">
+            </label>
+            <label class="profile-field">
+              <span>Student ID</span>
+              <input id="profile-student-id" name="studentId" type="text" maxlength="60" autocomplete="off" placeholder="Optional">
+              <small>Only add this if you want it stored in your profile.</small>
+            </label>
+          </section>
+        </div>
+
+        <footer class="profile-actions">
+          <p id="profile-status" role="status" aria-live="polite"></p>
+          <button class="gradient-button profile-save" id="profile-save" type="submit" disabled>Save changes <span aria-hidden="true">→</span></button>
+        </footer>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

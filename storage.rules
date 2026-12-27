@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{userId}/profile/{fileName} {
+      function isVerifiedOwner() {
+        return request.auth != null
+          && request.auth.token.email_verified == true
+          && request.auth.uid == userId;
+      }
+
+      allow read: if isVerifiedOwner();
+      allow create, update: if isVerifiedOwner()
+        && fileName == 'avatar'
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow delete: if isVerifiedOwner();
+    }
+  }
+}

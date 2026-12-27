@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Start a study conversation with AI Mentor.">
+  <title>AI Mentor | AI Study Mentor</title>
+  <link rel="stylesheet" href="mentor.css">
+  <script type="module" src="mentor.js"></script>
+</head>
+<body>
+  <div class="mentor-app">
+    <aside class="mentor-sidebar" id="mentor-sidebar">
+      <header class="sidebar-header">
+        <a class="wordmark" href="dashboard.html" aria-label="AI Study Mentor dashboard">AI MENTOR</a>
+        <button class="side-icon mobile-menu-close" type="button" aria-label="Close menu" data-sidebar-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <button class="side-icon sidebar-search" type="button" aria-label="Search chats" data-notice="Chat search will be available when chat history is connected.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        </button>
+      </header>
+
+      <nav class="mentor-nav" aria-label="AI Mentor navigation">
+        <button class="nav-action selected" type="button" data-new-chat>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10"/><path d="m16 3 5 5L11 18l-5 1 1-5L16 3Z"/></svg><span>New chat</span>
+        </button>
+        <button class="nav-action" type="button" data-notice="Study tools will be available here soon.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg><span>Study tools</span>
+        </button>
+        <button class="nav-action" type="button" data-notice="Your saved study notes will appear here.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12A1.5 1.5 0 0 1 19.5 5v16L12 17l-7.5 4V5A1.5 1.5 0 0 1 6 3.5Z"/><path d="M8.5 8h7M8.5 11.5h7"/></svg><span>Study library</span>
+        </button>
+        <button class="nav-action" type="button" data-notice="More mentor features are coming soon.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="19" cy="19" r="1.5"/></svg><span>More</span>
+        </button>
+      </nav>
+
+      <section class="pinned-section" aria-labelledby="pinned-title">
+        <h2 id="pinned-title">Pinned</h2>
+        <button class="pinned-chat" type="button" data-notice="Start a new chat to ask your study question.">
+          <span class="pinned-icon" aria-hidden="true">✦</span>
+          <span>AI Study Mentor</span>
+        </button>
+      </section>
+
+      <section class="projects-section" aria-labelledby="chat-history-title">
+        <h2 id="chat-history-title">Chat history</h2>
+        <div class="chat-history-list" id="chat-history-list" aria-live="polite">
+          <p>Your conversations will appear here.</p>
+        </div>
+      </section>
+
+      <footer class="sidebar-footer">
+        <a class="account-link" href="dashboard.html" aria-label="Return to your dashboard">
+          <span class="account-avatar" data-account-initials>ST</span>
+          <span class="account-copy"><strong data-account-name>Student</strong><small>Study account</small></span>
+          <svg class="account-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <button class="mentor-logout" type="button" data-mentor-logout>Log out</button>
+      </footer>
+    </aside>
+
+    <button class="sidebar-scrim" type="button" aria-label="Close navigation" data-sidebar-toggle></button>
+    <main class="mentor-main">
+      <header class="mentor-topbar">
+        <button class="side-icon mobile-menu-open" type="button" aria-label="Open menu" aria-expanded="false" data-sidebar-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a class="mobile-wordmark" href="dashboard.html">AI MENTOR</a>
+        <div class="topbar-spacer"></div>
+        <a class="back-dashboard" href="dashboard.html"><span aria-hidden="true">←</span> Dashboard</a>
+        <button class="profile-shortcut" type="button" aria-label="Your account" data-notice="Account settings are available from your dashboard.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.5 3.1-5.3 7-5.3s6.3 1.8 7 5.3"/></svg>
+        </button>
+      </header>
+
+      <section class="chat-stage" aria-label="AI Mentor chat">
+        <div class="empty-state" id="empty-state">
+          <span class="mentor-emblem" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="m20 3 4.6 12.4L37 20l-12.4 4.6L20 37l-4.6-12.4L3 20l12.4-4.6L20 3Z"/><path d="m31 3 .9 2.1L34 6l-2.1.9L31 9l-.9-2.1L28 6l2.1-.9L31 3Z"/></svg>
+          </span>
+          <p class="stage-eyebrow">YOUR PERSONAL STUDY COMPANION</p>
+          <h1>Ready when you are.</h1>
+          <p class="stage-subtitle">What would you like to learn today?</p>
+        </div>
+
+        <div class="conversation" id="conversation" aria-live="polite" hidden></div>
+
+        <form class="composer" id="mentor-form">
+          <label class="visually-hidden" for="mentor-prompt">Message AI Mentor</label>
+          <textarea id="mentor-prompt" name="prompt" rows="1" maxlength="2000" placeholder="Ask AI Mentor"></textarea>
+          <div class="attachment-list" id="attachment-list" aria-live="polite" hidden></div>
+          <input class="visually-hidden" id="attachment-input" type="file" multiple accept=".pdf,.txt,.csv,.json,image/jpeg,image/png,image/webp,video/*,audio/*" aria-label="Choose supported files, images, audio, or videos">
+          <div class="composer-tools">
+            <button class="composer-tool attach-tool" id="attach-button" type="button" aria-label="Attach a file, image, or video" title="Attach a file, image, or video">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <span class="composer-note" id="voice-status" aria-live="polite">Your study companion</span>
+            <button class="think-tool" type="button" aria-label="Study guidance mode">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3Z"/><path d="M9 22h6M9 10c1.3 0 1.7 1.2 3 1.2S13.7 10 15 10"/></svg>
+              <span>Study guide</span>
+            </button>
+            <button class="voice-button" id="voice-button" type="button" aria-label="Start voice recording" title="Record a voice message" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg>
+              <span>Voice</span>
+            </button>
+            <button class="send-button" type="submit" aria-label="Send message">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </button>
+          </div>
+        </form>
+        <p class="composer-disclaimer">Chat messages are saved to your account. Attachments are sent to Gemini but aren't saved. Avoid sharing sensitive information.</p>
+      </section>
+      <div class="mentor-toast" id="mentor-toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+</body>
+</html>
