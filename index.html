@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+  self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your AI Study Mentor account and make space for your next big idea.">
+  <title>Sign up | AI Study Mentor</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <script type="module" src="auth.js"></script>
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-story" aria-label="About AI Study Mentor">
+      <a class="brand auth-brand" href="index.html" aria-label="AI Mentor home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 3.5 18.8 13l9.7 3-9.7 2.8-2.8 9.7-2.9-9.7-9.6-2.8 9.6-3L16 3.5Z" fill="currentColor"/>
+            <circle cx="25.5" cy="7" r="2" fill="currentColor" opacity=".65"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>AI MENTOR</strong><small>YOUR STUDY SPACE</small></span>
+      </a>
+
+      <div class="story-content">
+        <span class="story-orbit" aria-hidden="true"><span>✦</span></span>
+        <p class="story-eyebrow"><span></span> YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1>Make room<br>for <em>what's next.</em></h1>
+        <p class="story-copy">A calmer way to stay curious, find your focus, and make progress that feels like yours.</p>
+        <div class="story-points">
+          <div><span class="point-icon">✧</span><span><strong>Your goals, in view</strong><small>See your week and take it one step at a time.</small></span></div>
+          <div><span class="point-icon">⌁</span><span><strong>A mentor in your corner</strong><small>Get a little guidance whenever you need it.</small></span></div>
+        </div>
+      </div>
+      <div class="story-footer"><span>Built for curious minds.</span><span>Learn at your pace <b>✦</b></span></div>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="form-title">
+      <a class="back-link" href="?mode=signin"><span aria-hidden="true">←</span> Log in</a>
+      <div class="auth-card">
+        <div class="mobile-auth-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 18.8 13l9.7 3-9.7 2.8-2.8 9.7-2.9-9.7-9.6-2.8 9.6-3L16 3.5Z" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-copy"><strong>AI MENTOR</strong><small>YOUR STUDY SPACE</small></span>
+        </div>
+
+        <div class="auth-heading">
+          <p class="auth-kicker"><span class="status-pulse"></span> A FRESH START</p>
+          <h2 id="form-title">Create your account</h2>
+          <p id="form-description">Your study space is just a few details away.</p>
+        </div>
+
+        <form class="auth-form" id="signup-form">
+          <label class="field-label" for="signup-name">Your name</label>
+          <input class="auth-input" id="signup-name" name="name" type="text" placeholder="Jordan Davis" autocomplete="name" required>
+
+          <label class="field-label" for="signup-email">Email address</label>
+          <input class="auth-input" id="signup-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+          <label class="field-label" for="signup-password">Password</label>
+          <input class="auth-input" id="signup-password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+
+          <label class="field-label" for="signup-confirm">Confirm password</label>
+          <input class="auth-input" id="signup-confirm" name="confirm-password" type="password" placeholder="Enter your password again" autocomplete="new-password" minlength="8" required>
+
+          <label class="terms-check"><input name="terms" type="checkbox" required><span class="checkmark"></span><span>I agree to the <a href="#terms" data-info="Terms and privacy details can be added when the service is configured.">Terms of Service</a> and <a href="#privacy" data-info="Terms and privacy details can be added when the service is configured.">Privacy Policy</a>.</span></label>
+
+          <p class="auth-notice">Your account is protected with a securely hashed password.</p>
+          <button class="gradient-button auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+          <p class="auth-switch">Already have an account? <button type="button" data-show-form="signin">Log in</button></p>
+        </form>
+
+        <form class="auth-form" id="signin-form" hidden>
+          <label class="field-label" for="signin-email">Email address</label>
+          <input class="auth-input" id="signin-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+          <div class="password-label-row"><label class="field-label" for="signin-password">Password</label><button type="button" class="inline-link" data-show-form="forgot">Forgot password?</button></div>
+          <input class="auth-input" id="signin-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+          <p class="auth-notice">Verify your email address before logging in.</p>
+          <button class="gradient-button auth-submit" type="submit">Log in <span aria-hidden="true">→</span></button>
+          <p class="auth-switch">New to AI Mentor? <button type="button" data-show-form="signup">Create an account</button></p>
+        </form>
+
+        <form class="auth-form" id="forgot-form" hidden>
+          <p class="forgot-copy">Enter the email address you used to sign up. Firebase will email you a secure password reset link.</p>
+          <label class="field-label" for="forgot-email">Email address</label>
+          <input class="auth-input" id="forgot-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+          <p class="auth-notice">We'll send a reset link if the email is registered.</p>
+          <button class="gradient-button auth-submit" type="submit">Request reset link <span aria-hidden="true">→</span></button>
+          <p class="auth-switch"><button type="button" data-show-form="signin">← Back to log in</button></p>
+        </form>
+
+        <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite" hidden></p>
+        <div class="auth-divider"><span></span><small>YOUR STUDY SPACE, YOUR PACE</small><span></span></div>
+      </div>
+      <p class="auth-footnote">By continuing, you agree to learn a little more every day.</p>
+    </section>
+  </main>
+</body>
+</html>
